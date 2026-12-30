@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="bn">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#102b46">
+  <title>মির্জাগঞ্জ ভোটার পোর্টাল</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <section id="loginScreen" class="login-screen">
+    <div class="login-card">
+      <div class="brand-mark">MV</div>
+      <p class="eyebrow">MIRZAGANJ • PRIVATE PORTAL</p>
+      <h1>মির্জাগঞ্জ ভোটার পোর্টাল</h1>
+      <p class="muted">ড্যাশবোর্ডে প্রবেশ করতে পাসওয়ার্ড দিন</p>
+      <form id="loginForm">
+        <label for="password">পাসওয়ার্ড</label>
+        <div class="password-wrap">
+          <input id="password" type="password" placeholder="পাসওয়ার্ড লিখুন" autocomplete="current-password" required>
+          <button type="button" id="togglePassword" class="icon-btn" aria-label="পাসওয়ার্ড দেখান">দেখুন</button>
+        </div>
+        <p id="loginError" class="error" aria-live="polite"></p>
+        <button class="primary-btn full" type="submit">প্রবেশ করুন <span>→</span></button>
+      </form>
+      <p class="login-note"><span class="lock-dot"></span> শুধু ব্যক্তিগত ব্যবহারের জন্য। এই ফোল্ডার কাউকে দেবেন না বা অনলাইনে তুলবেন না।</p>
+    </div>
+  </section>
+
+  <div id="app" class="app hidden">
+    <aside class="sidebar" id="sidebar">
+      <div class="side-brand">
+        <div class="brand-mark small">MV</div>
+        <div><strong>মির্জাগঞ্জ</strong><small>ভোটার পোর্টাল</small></div>
+      </div>
+      <div class="nav-label">মূল মেনু</div>
+      <nav>
+        <button class="nav-item active" data-view="dashboard"><span>▦</span> ড্যাশবোর্ড</button>
+        <button class="nav-item" data-view="search"><span>⌕</span> ভোটার সার্চ</button>
+        <button class="nav-item" data-view="centres"><span>⌖</span> কেন্দ্রসমূহ</button>
+        <button class="nav-item" data-view="imports"><span>⇧</span> ডেটার উৎস</button>
+        <button class="nav-item" data-view="activity"><span>◷</span> অ্যাক্টিভিটি লগ</button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="demo-status"><span></span><div><b>অফলাইন</b><small>ডেটা এই কম্পিউটারেই থাকে</small></div></div>
+        <button id="logoutBtn" class="logout-btn">↪ লগআউট</button>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <button id="menuBtn" class="menu-btn" aria-label="মেনু">☰</button>
+        <div><span class="top-kicker">ADMIN WORKSPACE</span><h2 id="pageTitle">ড্যাশবোর্ড</h2></div>
+        <div class="top-actions"><span class="date-chip" id="todayDate"></span><div class="avatar">A</div></div>
+      </header>
+
+      <section class="view active-view" id="dashboardView">
+        <div class="welcome-row">
+          <div><p class="eyebrow">OVERVIEW</p><h1>স্বাগতম, অ্যাডমিন</h1><p class="muted">লোকাল ডেটা ও সামগ্রিক পরিসংখ্যান এক জায়গায় দেখুন।</p></div>
+          <button class="primary-btn" data-go="search">ভোটার খুঁজুন <span>→</span></button>
+        </div>
+        <div class="notice"><b>গোপনীয়তা:</b> ব্যক্তিগত রেকর্ডের তথ্য ড্যাশবোর্ডে দেখানো হয় না। এই অ্যাপটি অফলাইনে চালান এবং ডেটা ফাইল অনলাইনে প্রকাশ করবেন না।</div>
+        <div class="stats-grid">
+          <article class="stat-card"><div class="stat-icon blue">▤</div><div><p>মোট ভোটার</p><strong id="statRecords">০</strong><small id="statGender"></small></div></article>
+          <article class="stat-card"><div class="stat-icon violet">⌖</div><div><p>ভোটার এলাকা</p><strong id="statAreas">০</strong><small>১৫টি ফোল্ডার থেকে</small></div></article>
+          <article class="stat-card"><div class="stat-icon green">▧</div><div><p>PDF ফাইল</p><strong>৩০</strong><small>সবগুলো পড়া হয়েছে</small></div></article>
+          <article class="stat-card"><div class="stat-icon amber">◷</div><div><p>সিস্টেম স্ট্যাটাস</p><strong class="status-text">প্রস্তুত</strong><small>অফলাইন</small></div></article>
+        </div>
+        <div class="content-grid dashboard-grid">
+          <article class="panel">
+            <div class="panel-head"><div><h3>এলাকাভিত্তিক রেকর্ড</h3><p>প্রতিটি এলাকায় সংরক্ষিত মোট রেকর্ডের সামগ্রিক হিসাব</p></div></div>
+            <div id="areaAnalytics" class="area-analytics"></div>
+          </article>
+          <article class="panel quick-panel">
+            <div class="panel-head"><div><h3>দ্রুত কাজ</h3><p>প্রয়োজনীয় মডিউল</p></div></div>
+            <button class="quick-link" data-go="search"><span class="quick-icon">⌕</span><span><b>রেকর্ড ডিরেক্টরি</b><small>সংরক্ষিত তথ্য খুঁজুন</small></span><i>→</i></button>
+            <button class="quick-link" data-go="centres"><span class="quick-icon">⌖</span><span><b>এলাকা ও কেন্দ্র</b><small>এলাকাভিত্তিক মোট রেকর্ড</small></span><i>→</i></button>
+            <button class="quick-link" data-go="imports"><span class="quick-icon">⇧</span><span><b>ডেটার উৎস</b><small>ফাইলভিত্তিক হিসাব</small></span><i>→</i></button>
+            <button class="quick-link" data-go="activity"><span class="quick-icon">◷</span><span><b>অ্যাক্টিভিটি লগ</b><small>এই ডিভাইসের অ্যাপ ব্যবহার</small></span><i>→</i></button>
+          </article>
+        </div>
+        <div class="content-grid lower-grid">
+          <article class="panel">
+            <div class="panel-head"><div><h3>লিঙ্গভিত্তিক রেকর্ডের অনুপাত</h3><p>শুধু সমষ্টিগত পরিসংখ্যান; কোনো ব্যক্তির তথ্য নয়</p></div></div>
+            <div id="genderAnalytics" class="gender-analytics"></div>
+          </article>
+          <article class="panel privacy-panel">
+            <div class="privacy-icon">⌑</div><h3>ডেটা সুরক্ষা</h3>
+            <p>এই সংস্করণে ড্যাশবোর্ডে ব্যক্তিগত ভোটারের তথ্যের নমুনা দেখানো হয় না। ZIP ও ডেটা ফাইল ব্যক্তিগতভাবে সংরক্ষণ করুন।</p>
+            <span class="privacy-chip">লোকাল ব্যবহারের জন্য</span>
+          </article>
+        </div>
+      </section>
+
+      <section class="view" id="searchView">
+        <div class="section-heading"><div><p class="eyebrow">RECORD DIRECTORY</p><h1>ভোটার সার্চ</h1><p class="muted">নাম, পিতা-মাতা, ভোটার নং, জন্ম তারিখ, পেশা বা ঠিকানা লিখুন। একাধিক শব্দ দিলে ফলাফল আরও নির্দিষ্ট হবে।</p></div><span class="result-pill" id="resultCount"></span></div>
+        <div class="panel search-panel">
+          <div class="search-box"><span>⌕</span><input id="searchInput" type="search" placeholder="যেমন: নাম, পিতার নাম বা ভোটার নং..."><button id="clearSearch" class="clear-btn">মুছুন</button></div>
+          <div class="filters">
+            <label>এলাকা<select id="areaFilter"><option value="">সকল এলাকা</option></select></label>
+            <label>লিঙ্গ<select id="genderFilter"><option value="">সকল</option><option>পুরুষ</option><option>নারী</option></select></label>
+            <button id="resetFilters" class="secondary-btn">ফিল্টার রিসেট</button>
+          </div>
+          <div class="table-wrap"><table class="data-table"><thead><tr><th>ভোটার নং</th><th>নাম</th><th>পিতা / মাতা</th><th>এলাকা</th><th>লিঙ্গ</th><th>অ্যাকশন</th></tr></thead><tbody id="searchRows"></tbody></table></div>
+          <div class="filters" id="pager"><button id="prevPage" class="secondary-btn">← আগের</button><span id="pageInfo"></span><button id="nextPage" class="secondary-btn">পরের →</button></div>
+          <div id="emptyState" class="empty-state hidden"><div>⌕</div><b>কোনো রেকর্ড পাওয়া যায়নি</b><p>সার্চ শব্দ বা ফিল্টার পরিবর্তন করে দেখুন।</p></div>
+        </div>
+      </section>
+
+      <section class="view" id="centresView">
+        <div class="section-heading"><div><p class="eyebrow">LOCATION GROUPS</p><h1>ভোটার এলাকা</h1><p class="muted">কোনো এলাকায় ক্লিক করলে সেই এলাকার ভোটার দেখাবে।</p></div></div>
+        <div class="centre-grid" id="centreGrid"></div>
+      </section>
+
+      <section class="view" id="importsView">
+        <div class="section-heading"><div><p class="eyebrow">DATA SOURCE</p><h1>ডেটার উৎস</h1><p class="muted">কোন PDF থেকে কতজনের তথ্য এসেছে।</p></div></div>
+        <div class="panel"><div class="table-wrap"><table><thead><tr><th>ফাইল</th><th>এলাকা</th><th>লিঙ্গ</th><th>ভোটার</th></tr></thead><tbody id="fileRows"></tbody></table></div></div>
+      </section>
+
+      <section class="view" id="activityView">
+        <div class="section-heading"><div><p class="eyebrow">AUDIT TRAIL</p><h1>অ্যাক্টিভিটি লগ</h1><p class="muted">এই ব্রাউজারে সংরক্ষিত সাধারণ অ্যাপ কার্যক্রম; ব্যক্তিগত রেকর্ডের সার্চ শব্দ সংরক্ষণ করা হয় না।</p></div><button id="clearActivity" class="secondary-btn">লগ পরিষ্কার</button></div>
+        <div class="panel"><div class="activity-list" id="activityList"></div></div>
+      </section>
+
+      <footer>© 2026 Mirzaganj Voter Portal <span>অফলাইন ব্যক্তিগত অ্যাপ · ডেটা অনলাইনে প্রকাশ করবেন না</span></footer>
+    </main>
+  </div>
+
+  <div id="detailModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-card"><button class="modal-close" id="closeModal">×</button><p class="eyebrow">VOTER DETAILS</p><h2 id="modalTitle">রেকর্ডের বিবরণ</h2><div id="modalContent"></div><p class="modal-warning">গুরুত্বপূর্ণ কাজে মূল PDF-এর সাথে মিলিয়ে নিন।</p></div>
+  </div>
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
